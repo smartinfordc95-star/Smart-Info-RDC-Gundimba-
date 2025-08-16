@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bertin Gundimba Konzi- Accueil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Bertin Gundimba Konzi</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">À propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Galerie</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Formations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-primary text-white text-center py-5">
+        <div class="container">
+            <h1>Bienvenue sur le site de Smart Info RDC</h1>
+            <p class="lead">Découvrez notre histoire, nos actualités et nos projets</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <h2>Actualités de Smart info RDC</h2>
+
+        <div class="mb-4">
+            <h5>Publier une nouvelle actualité</h5>
+            <form id="publicationForm">
+                <div class="mb-3">
+                    <input type="text" id="titre" class="form-control" placeholder="Titre" required>
+                </div>
+                <div class="mb-3">
+                    <textarea id="contenu" class="form-control" rows="3" placeholder="Texte de l'actualité" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="imageUpload" class="form-label">Image (optionnelle)</label>
+                    <input type="file" id="imageUpload" class="form-control" accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-success">Publier</button>
+            </form>
+        </div>
+
+        <div id="actualites">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Anniversaire de smart info RDC</h5>
+                    <p class="card-text">Le 20 août 2025, nous célébrerons les 80 ans de SMART INFO RDC avec toute la famille réunie.</p>
+                </div>
+            </div>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Naissance de smart info RDC</h5>
+                    <p class="card-text">Félicitations à BERTIN GUNDIMBAK KONZI POUR VOTRE AIDEE , le 5 juillet 2025.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    
+    <section id="apropos" class="section container">
+        <h2 class="text-center">À propos</h2>
+        <p class="text-center">
+            Smart Info RDC est un projet conçu par Bertin Gundimba et son équipe pour représenter la Famille Gundimba et partager leurs actualités, photos et informations importantes.
+        </p>
+    </section>
+
+
+    <footer class="bg-primary text-white text-center py-3">
+        &copy; 2025 Smart info RDC. Tous droits réservés.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const form = document.getElementById('publicationForm');
+        const actualites = document.getElementById('actualites');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le rechargement
+
+            // Demander le mot de passe
+            const password = prompt("Entrez le mot de passe pour publier :");
+            const correctPassword = "gundimba2025"; // <-- Modifie ici ton mot de passe
+
+            if (password !== correctPassword) {
+                alert("Mot de passe incorrect. Publication refusée.");
+                return;
+            }
+
+            // Récupérer les valeurs du formulaire
+            const titre = document.getElementById('titre').value.trim();
+            const contenu = document.getElementById('contenu').value.trim();
+            const imageInput = document.getElementById('imageUpload');
+
+            if (titre && contenu) {
+                const card = document.createElement('div');
+                card.className = 'card mb-3';
+
+                // Si une image est sélectionnée
+                if (imageInput.files && imageInput.files[0]) {
+                    const file = imageInput.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        card.innerHTML = `
+                            <div class="card-body">
+                                <h5 class="card-title">${titre}</h5>
+                                <p class="card-text">${contenu}</p>
+                                <img src="${e.target.result}" alt="Image" class="img-fluid mt-3 rounded">
+                                <a href="${e.target.result}" download="${file.name}" class="btn btn-primary btn-sm mt-2">Télécharger l'image</a>
+                            </div>
+                        `;
+                        actualites.prepend(card);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // Sans image
+                    card.innerHTML = `
+                        <div class="card-body">
+                            <h5 class="card-title">${titre}</h5>
+                            <p class="card-text">${contenu}</p>
+                        </div>
+                    `;
+                    actualites.prepend(card);
+                }
+
+                // Réinitialiser le formulaire
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
